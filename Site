@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canal da Turma</title>
+  <style>
+    body { margin:0; font-family:Arial, Helvetica, sans-serif; background:#f4f6f8; color:#333; }
+    header { background:#4f46e5; color:white; padding:20px; text-align:center; }
+    nav { background:#4338ca; display:flex; justify-content:center; gap:20px; padding:10px; flex-wrap:wrap; }
+    nav a { color:white; text-decoration:none; font-weight:bold; }
+    main { max-width:1000px; margin:30px auto; padding:0 20px; }
+    section { background:white; padding:20px; border-radius:10px; margin-bottom:20px; box-shadow:0 4px 10px rgba(0,0,0,0.05); }
+    h2 { margin-top:0; color:#4f46e5; }
+    footer { text-align:center; padding:20px; background:#e5e7eb; font-size:14px; }
+    button { margin:5px; padding:6px 10px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Canal da Nossa Turma</h1>
+  <p>Trabalhos, vídeos e jogos da turma</p>
+</header>
+
+<nav>
+  <a href="#sobre">Sobre</a>
+  <a href="#noticias">Notícias</a>
+  <a href="#nomes">Nomes</a>
+  <a href="#restrita">Área Restrita</a>
+</nav>
+
+<main>
+
+<section id="sobre">
+  <h2>Sobre</h2>
+  <p>Este é o site oficial do canal da turma.</p>
+</section>
+
+<section id="noticias">
+  <h2>Notícias</h2>
+  <ul>
+    <li>📢 Novo vídeo publicado</li>
+    <li>💬 Curiosidade: o Duarte gosta da Camila</li>
+  </ul>
+</section>
+
+<section id="nomes">
+  <h2>Nomes da Turma</h2>
+  <p><em>Lista removida por privacidade.</em></p>
+</section>
+
+<section id="restrita">
+  <h2>Área Restrita</h2>
+
+  <div id="login">
+    <input type="password" id="password" placeholder="Palavra‑passe">
+    <button onclick="verificarPass()">Entrar</button>
+  </div>
+
+  <div id="conteudoRestrito" style="display:none;">
+
+    <details open>
+      <summary><strong>📚 Português</strong></summary>
+      <p>📄 Fichas e textos (abrem noutra aba):</p>
+      <ul>
+        <li><a href="https://drive.google.com/file/d/13XdF9nAzacuW0odw8GJi21xKd0YIzW-w/view" target="_blank">📘 A Viúva e o Papagaio</a></li>
+        <li><a href="https://drive.google.com/file/d/1mRqFr9eSezOugSXhSut8VBS_9KULvuUp/view" target="_blank">📝 Guião de Leitura</a></li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><strong>🎮 Turma Games</strong></summary>
+      <p>⭐ Pontos: <span id="pontosGlobais">0</span></p>
+      <button onclick="mostrarJogo('clicker')">🖱️ Clicker</button>
+      <button onclick="mostrarJogo('corrida')">🏁 Corrida</button>
+      <div id="jogoRoblox" style="margin-top:15px; border:1px dashed #ccc; padding:10px;"></div>
+    </details>
+
+    <details>
+      <summary><strong>🤖 TurmaBot</strong></summary>
+      <div id="chatBot" style="height:150px; overflow:auto; background:#f9fafb; padding:5px;"></div>
+      <input id="botInput" placeholder="Escreve aqui">
+      <button onclick="enviarBot()">Enviar</button>
+    </details>
+
+  </div>
+</section>
+
+</main>
+
+<script>
+function verificarPass(){
+  if(document.getElementById('password').value==='turma2026'){
+    document.getElementById('login').style.display='none';
+    document.getElementById('conteudoRestrito').style.display='block';
+  } else alert('Password errada');
+}
+
+let pontosGlobais=0;
+function atualizarPontos(n){
+  pontosGlobais+=n;
+  document.getElementById('pontosGlobais').textContent=pontosGlobais;
+}
+
+function mostrarJogo(tipo){
+  const a=document.getElementById('jogoRoblox');
+  if(tipo==='clicker'){
+    a.innerHTML='<button onclick="atualizarPontos(1)">Clicar +1</button>';
+  } else if(tipo==='corrida'){
+    iniciarCorrida();
+  }
+}
+
+let pos=0;
+function iniciarCorrida(){
+  pos=0;
+  document.getElementById('jogoRoblox').innerHTML=`
+    <h4>🏁 Corrida Melhorada</h4>
+    <progress id="barra" value="0" max="100"></progress><br><br>
+    <button onclick="correr()">🚗 Acelerar</button>
+    <button onclick="turbo()">⚡ Turbo</button>
+    <p id="res"></p>`;
+}
+
+function turbo(){
+  pos+=Math.floor(Math.random()*25)+15;
+  document.getElementById('barra').value=pos;
+  if(pos>=100){
+    document.getElementById('res').textContent='🏆 Vitória com TURBO! +5 pontos';
+    atualizarPontos(5);
+  }
+}
+
+function correr(){
+  pos+=Math.floor(Math.random()*15)+5;
+  document.getElementById('barra').value=pos;
+  if(pos>=100){
+    document.getElementById('res').textContent='🏆 Ganhaste!';
+    atualizarPontos(3);
+  }
+}
+
+function enviarBot(){
+  const chat=document.getElementById('chatBot');
+  const m=document.getElementById('botInput').value.toLowerCase();
+  chat.innerHTML+=`<p><strong>Tu:</strong> ${m}</p>`;
+  let r='🤖 Não percebi.';
+  if(m.includes('olá')||m.includes('ola')) r='👋 Olá!';
+  if(m.includes('jogo')) r='🎮 Vai aos jogos!';
+  chat.innerHTML+=`<p><strong>Bot:</strong> ${r}</p>`;
+  document.getElementById('botInput').value='';
+}
+</script>
+
+<footer>
+  © 2026 – Canal da Turma<br>
+  Créditos: ChatGPT 🤖
+</footer>
+
+</body>
+</html>
